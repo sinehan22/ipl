@@ -1265,15 +1265,12 @@ h3 {
 
 /* ---- PWA Banner ------------------------------------------- */
 .pwa-banner {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 9999;
+  position: relative;
+  z-index: 1000;
   padding: 0.75rem 1rem;
   background: var(--c-surface);
   border-bottom: 1px solid var(--c-border);
-  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
   animation: slideDown 0.4s ease-out;
 }
 
@@ -1283,11 +1280,24 @@ h3 {
 }
 
 .pwa-banner__content {
-  max-width: 600px;
+  max-width: 1200px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   gap: 1rem;
+}
+
+@media (max-width: 480px) {
+  .pwa-banner__title {
+    font-size: 0.85rem;
+  }
+  .pwa-banner__sub {
+    font-size: 0.65rem;
+  }
+  .pwa-banner__btn-install {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.75rem;
+  }
 }
 
 .pwa-banner__logo {
@@ -1448,6 +1458,29 @@ h3 {
   z-index: 100;
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+@media (max-width: 480px) {
+  .landing-nav {
+    height: 70px;
+  }
+  .landing-logo {
+    gap: 0.4rem;
+  }
+  .landing-logo span {
+    font-size: 0.9rem;
+  }
+  .landing-logo img {
+    width: 28px;
+    height: 28px;
+  }
+  .landing-btn {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.75rem;
+  }
+  .landing-container {
+    padding: 0 1rem;
+  }
 }
 
 .landing-nav__content {
