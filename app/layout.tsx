@@ -1,11 +1,18 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
+import { PWAProvider } from './context/PWAContext'
+import { PWAInstallPrompt } from './components/PWAInstallPrompt'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('http://localhost:3000'),
+  metadataBase: new URL('https://ipl-infra.vercel.app'),
   title: 'IPL T20 Poll 2026',
   description: 'Predict match winners and track your stats — IPL T20 2026 Poll App',
   manifest: '/manifest.json',
+  appleWebApp: {
+    capable: true,
+    title: 'IPL T20 Poll',
+    statusBarStyle: 'black-translucent',
+  },
   icons: {
     icon: '/IPL-Logo.png',
     apple: '/IPL-Logo.png',
@@ -21,7 +28,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0f172a',
+  maximumScale: 1,
+  userScalable: false,
+  themeColor: '#1a56db',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -40,28 +49,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        {children}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              if ('serviceWorker' in navigator) {
-                window.addEventListener('load', function() {
-                  navigator.serviceWorker.register('/sw.js').then(function(registration) {
-                    console.log('SW registered');
-                  }).catch(function(err) {
-                    console.log('SW registration failed: ', err);
-                  });
-                });
-              }
-              window.deferredPrompt = null;
-              window.addEventListener('beforeinstallprompt', (e) => {
-                e.preventDefault();
-                window.deferredPrompt = e;
-                window.dispatchEvent(new CustomEvent('pwa-install-available'));
-              });
-            `,
-          }}
-        />
+        <PWAProvider>
+          <PWAInstallPrompt />
+          {children}
+        </PWAProvider>
       </body>
     </html>
   )

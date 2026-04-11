@@ -1,51 +1,15 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { usePWA } from '../context/PWAContext'
 
 export function InstallButton({ className = '', style = {} }: { className?: string, style?: React.CSSProperties }) {
-  const [show, setShow] = useState(false)
+  const { isInstallable, install } = usePWA()
 
-  useEffect(() => {
-    // Check if already installable
-    if ((window as any).deferredPrompt) {
-      setShow(true)
-    }
-
-    const handler = () => {
-      setShow(true)
-    }
-
-    window.addEventListener('pwa-install-available', handler)
-    
-    // Also check if already in standalone mode
-    if (window.matchMedia('(display-mode: standalone)').matches) {
-      setShow(false)
-    }
-
-    return () => window.removeEventListener('pwa-install-available', handler)
-  }, [])
-
-  async function handleInstall() {
-    const promptEvent = (window as any).deferredPrompt
-    if (!promptEvent) return
-
-    // Show the install prompt
-    promptEvent.prompt()
-
-    // Wait for the user to respond to the prompt
-    const { outcome } = await promptEvent.userChoice
-    console.log(`User response to the install prompt: ${outcome}`)
-
-    // We've used the prompt, and can't use it again, throw it away
-    ;(window as any).deferredPrompt = null
-    setShow(false)
-  }
-
-  if (!show) return null
+  if (!isInstallable) return null
 
   return (
     <button 
-      onClick={handleInstall} 
+      onClick={install} 
       className={className || 'btn btn-accent'} 
       style={{ 
         display: 'inline-flex', 
@@ -62,7 +26,6 @@ export function InstallButton({ className = '', style = {} }: { className?: stri
         <line x1="12" y1="15" x2="12" y2="3" />
       </svg>
       <span className="desktop-only" style={{ fontSize: 'inherit' }}>Install App</span>
-      <span className="mobile-only" style={{ fontSize: 'inherit' }}>Install</span>
     </button>
   )
 }
