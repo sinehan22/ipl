@@ -194,7 +194,7 @@ function MatchCard({
         </div>
       ) : status === 'closed' && !match.winner ? (
         <div style={{ background: 'rgba(239, 68, 68, 0.05)', padding: '.75rem 1rem', borderBottom: '1px solid var(--glass-border)', textAlign: 'center' }}>
-           <span style={{ fontSize: '.9rem', color: '#ef4444', fontWeight: 600 }}>Voting is closed for this match</span>
+          <span style={{ fontSize: '.9rem', color: '#ef4444', fontWeight: 600 }}>Voting is closed for this match</span>
         </div>
       ) : null}
 
@@ -211,7 +211,7 @@ function MatchCard({
           <div className="vs-badge" style={{ width: 44, height: 44, fontSize: '.8rem' }}>VS</div>
           <div className="team-name">
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
-                <Image src={`/${shortTeam(match.away_team)}${shortTeam(match.away_team) === 'RR' ? '.webp' : '.avif'}`} alt="Logo" width={64} height={64} className="team-logo" />
+              <Image src={`/${shortTeam(match.away_team)}${shortTeam(match.away_team) === 'RR' ? '.webp' : '.avif'}`} alt="Logo" width={64} height={64} className="team-logo" />
               <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#7c3aed', letterSpacing: '-0.02em' }}>{shortTeam(match.away_team)}</div>
             </div>
             <div style={{ fontSize: '.75rem', opacity: .7, marginTop: '4px' }}>{match.away_team}</div>
@@ -471,16 +471,16 @@ export default function HomePage() {
       // Fetch votes for each today's match
       const withVotes: MatchWithVotes[] = await Promise.all(
         todayMatches.map(async (m: Match) => {
-      const vRes = await fetch(`/api/poll?match_no=${m.match_no}`)
-      if (!vRes.ok) return { ...m, votes: [], myVote: null }
-      const { votes } = await vRes.json()
-      const myVote = votes.find((v: Vote) => v.user_id === me.id)?.voted_team ?? null
-      return { ...m, votes, myVote }
-    })
-  )
+          const vRes = await fetch(`/api/poll?match_no=${m.match_no}`)
+          if (!vRes.ok) return { ...m, votes: [], myVote: null }
+          const { votes } = await vRes.json()
+          const myVote = votes.find((v: Vote) => v.user_id === me.id)?.voted_team ?? null
+          return { ...m, votes, myVote }
+        })
+      )
 
-  setMatches(withVotes)
-} catch (err) {
+      setMatches(withVotes)
+    } catch (err) {
       console.error(err)
     } finally {
       setLoading(false)
@@ -539,9 +539,9 @@ export default function HomePage() {
             </button>
             {displayName && (
               <div className="dropdown-container" style={{ position: 'relative' }}>
-                <div 
-                  className="avatar" 
-                  title={displayName} 
+                <div
+                  className="avatar"
+                  title={displayName}
                   onClick={() => setDropdownOpen(!dropdownOpen)}
                   style={{ cursor: 'pointer' }}
                 >
@@ -555,7 +555,7 @@ export default function HomePage() {
                     </div>
                     <Link href="/profile" className="user-dropdown__action" onClick={() => setDropdownOpen(false)}>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
-                      Profile Settings
+                      Profile
                     </Link>
                     <button onClick={handleLogout} className="user-dropdown__action danger">
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></svg>

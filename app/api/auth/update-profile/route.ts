@@ -11,7 +11,7 @@ export async function POST(request: NextRequest) {
       return Response.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const { username, currentPassword, newPassword, confirmPassword } = await request.json()
+    const { username, display_name, currentPassword, newPassword, confirmPassword } = await request.json()
 
     // 1. Fetch current user data
     const { data: user, error: fetchError } = await supabaseAdmin
@@ -26,7 +26,12 @@ export async function POST(request: NextRequest) {
 
     const updates: any = {}
 
-    // 2. Handle Username Update
+    // 2. Handle Display Name Update
+    if (display_name && display_name.trim() !== user.display_name) {
+      updates.display_name = display_name.trim()
+    }
+
+    // 3. Handle Username Update
     if (username && username !== user.username) {
       // Check if new username is taken
       const { data: existingUser } = await supabaseAdmin
@@ -34,7 +39,7 @@ export async function POST(request: NextRequest) {
         .select('id')
         .eq('username', username)
         .single()
-      
+
       if (existingUser) {
         return Response.json({ error: 'Username already taken' }, { status: 400 })
       }
@@ -79,11 +84,12 @@ export async function POST(request: NextRequest) {
       return Response.json({ error: 'Failed to update profile' }, { status: 500 })
     }
 
-    // 5. Update session cookie if username changed
-    if (updates.username) {
+    // 5. Update session cookie if username or display_name changed
+    if (updates.username || updates.display_name) {
       const payload: SessionUser = {
         ...session,
-        username: updates.username,
+        username: updates.username ?? session.username,
+        display_name: updates.display_name ?? session.display_name,
       }
       const token = await signToken(payload)
       const cookieStore = await cookies()

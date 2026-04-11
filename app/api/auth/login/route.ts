@@ -53,10 +53,10 @@ export async function POST(request: NextRequest) {
       id: user.id,
       username: user.username,
       display_name: user.display_name,
-      is_admin: false,
+      is_admin: user.is_admin || false,
     })
 
-    const response = Response.json({ success: true, is_admin: false })
+    const response = Response.json({ success: true, is_admin: user.is_admin || false })
     const headers = new Headers(response.headers)
     headers.set(
       'Set-Cookie',

@@ -20,7 +20,8 @@ CREATE TABLE IF NOT EXISTS app_users (
     password_hash TEXT NOT NULL,
     display_name VARCHAR(100) NOT NULL,
     created_at TIMESTAMPTZ DEFAULT NOW(),
-    is_active BOOLEAN DEFAULT TRUE
+    is_active BOOLEAN DEFAULT TRUE,
+    is_admin BOOLEAN DEFAULT FALSE
 );
 
 -- Polls Table (one poll per match per user)

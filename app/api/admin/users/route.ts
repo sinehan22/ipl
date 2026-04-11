@@ -19,7 +19,7 @@ export async function GET() {
 
   const { data, error } = await supabaseAdmin
     .from('app_users')
-    .select('id, username, display_name, is_active, created_at')
+    .select('id, username, display_name, is_active, is_admin, created_at')
     .order('created_at', { ascending: false })
 
   if (error) return Response.json({ error: error.message }, { status: 500 })
@@ -43,7 +43,7 @@ export async function POST(request: NextRequest) {
   const { data, error } = await supabaseAdmin
     .from('app_users')
     .insert({ username, display_name, password_hash, is_admin: false, is_active: true })
-    .select('id, username, display_name, created_at')
+    .select('id, username, display_name, is_admin, created_at')
     .single()
 
   if (error) {

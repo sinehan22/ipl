@@ -8,6 +8,7 @@ import Image from 'next/image'
 export default function ProfilePage() {
   const router = useRouter()
   const [displayName, setDisplayName] = useState('')
+  const [originalDisplayName, setOriginalDisplayName] = useState('')
   const [username, setUsername] = useState('')
   const [originalUsername, setOriginalUsername] = useState('')
   const [userId, setUserId] = useState('')
@@ -57,6 +58,7 @@ export default function ProfilePage() {
       if (me.is_admin) { router.push('/admin'); return }
       setUserId(me.id)
       setDisplayName(me.display_name)
+      setOriginalDisplayName(me.display_name)
       setUsername(me.username)
       setOriginalUsername(me.username)
     } catch (err) {
@@ -85,6 +87,10 @@ export default function ProfilePage() {
     setError('')
     setSuccess('')
 
+    if (!displayName.trim()) {
+      setError('Display name should not be empty')
+      return
+    }
     if (!username.trim()) {
       setError('Username should not be empty')
       return
@@ -103,6 +109,7 @@ export default function ProfilePage() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          display_name: displayName.trim(),
           username: username.trim(),
           currentPassword,
           newPassword,
@@ -114,12 +121,11 @@ export default function ProfilePage() {
         setError(data.error || 'Failed to update profile')
       } else {
         setSuccess('Profile updated successfully! ✅')
+        setOriginalDisplayName(displayName.trim())
         setOriginalUsername(username.trim())
         setCurrentPassword('')
         setNewPassword('')
         setConfirmPassword('')
-        // If username changed, we might need the user to re-login if session depends on it, 
-        // but here our token has the ID so it should stay valid.
       }
     } catch {
       setError('Network error')
@@ -130,7 +136,7 @@ export default function ProfilePage() {
 
   if (loading) return null
 
-  const hasChanges = username.trim() !== originalUsername || !!currentPassword || !!newPassword || !!confirmPassword
+  const hasChanges = displayName.trim() !== originalDisplayName || username.trim() !== originalUsername || !!currentPassword || !!newPassword || !!confirmPassword
 
   return (
     <div className="app-shell">
@@ -234,6 +240,24 @@ export default function ProfilePage() {
 
             <form onKeyDown={e => { if (e.key === 'Enter') e.preventDefault(); }}>
               <h3 style={{ fontSize: '.9rem', marginBottom: '1rem', opacity: 0.8 }}>Account Identity</h3>
+
+              <div className="form-group">
+                <label className="form-label">Display Name</label>
+                <div style={{ position: 'relative' }}>
+                  <input
+                    type="text"
+                    className="form-input"
+                    value={displayName}
+                    onChange={e => setDisplayName(e.target.value)}
+                    placeholder="Enter display name"
+                  />
+                  {displayName.trim() !== originalDisplayName && (
+                    <div style={{ fontSize: '.65rem', color: 'var(--c-accent)', marginTop: '4px' }}>
+                      Your display name will be updated across the app.
+                    </div>
+                  )}
+                </div>
+              </div>
 
               <div className="form-group">
                 <label className="form-label">Username</label>
@@ -348,6 +372,10 @@ export default function ProfilePage() {
           <Link href="/schedule" className="bottom-nav__item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2" /><line x1="16" y1="2" x2="16" y2="6" /><line x1="8" y1="2" x2="8" y2="6" /><line x1="3" y1="10" x2="21" y2="10" /></svg>
             Schedule
+          </Link>
+          <Link href="/profile" className="bottom-nav__item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+            Profile
           </Link>
         </nav>
       </div>
