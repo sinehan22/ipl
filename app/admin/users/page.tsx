@@ -202,8 +202,8 @@ export default function AdminUsersPage() {
                   )}
 
                   <div style={{ display: 'flex', gap: '.5rem', marginTop: '.25rem' }}>
-                    <button type="button" className="btn btn-ghost btn-full" onClick={() => setShowForm(false)}>Cancel</button>
-                    <button id="submit-create-user" type="submit" className="btn btn-primary btn-full" disabled={creating}>
+                    <button type="button" className="btn btn-ghost" style={{ flex: 1, justifyContent: 'center' }} onClick={() => setShowForm(false)}>Cancel</button>
+                    <button id="submit-create-user" type="submit" className="btn btn-primary" style={{ flex: 1, justifyContent: 'center' }} disabled={creating}>
                       {creating ? <span className="loading-spinner" /> : null}
                       {creating ? 'Creating…' : 'Create User'}
                     </button>
