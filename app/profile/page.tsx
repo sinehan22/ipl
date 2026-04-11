@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
+import { InstallButton } from '../components/InstallButton'
 
 export default function ProfilePage() {
   const router = useRouter()
@@ -186,6 +187,10 @@ export default function ProfilePage() {
           </div>
           <div className="topnav__spacer" />
           <div className="topnav__actions">
+            <InstallButton 
+              className="install-btn-topbar" 
+              style={{ marginRight: '.5rem' }} 
+            />
             <button className="theme-toggle" onClick={toggleTheme} aria-label="Toggle theme">
               {dark
                 ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="16" height="16"><circle cx="12" cy="12" r="5" /><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" /></svg>

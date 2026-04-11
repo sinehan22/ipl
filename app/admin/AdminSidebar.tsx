@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter, usePathname } from 'next/navigation'
+import { InstallButton } from '../components/InstallButton'
 
 type AdminChildProps = { children: React.ReactNode; displayName: string }
 
@@ -107,6 +108,10 @@ export function AdminTopbar({ title, children, displayName, username = 'admin' }
       <h2 style={{ fontSize: '1rem', fontWeight: 700 }}>{title}</h2>
       <div style={{ flex: 1 }} />
       {children}
+      <InstallButton 
+        className="install-btn-topbar" 
+        style={{ marginRight: '.5rem' }} 
+      />
       <button className="theme-toggle" onClick={toggleTheme} aria-label="Toggle theme" style={{ background: 'var(--c-surface-2)', borderColor: 'var(--c-border)', color: 'var(--c-text)', marginLeft: children ? '.5rem' : 0 }}>
         {dark
           ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="16" height="16"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>

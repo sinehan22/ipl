@@ -1226,6 +1226,16 @@ h3 {
     padding: 0 0.75rem;
     gap: 0.5rem;
   }
+  .admin-topbar h2 {
+    font-size: 0.85rem !important;
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .topnav__brand span {
+    display: none;
+  }
 }
 
 .admin-content {
@@ -1233,6 +1243,23 @@ h3 {
   padding: 1.5rem;
   overflow-y: auto;
   background: var(--c-bg);
+}
+
+.install-btn-topbar {
+  padding: 0 10px;
+  font-size: 0.75rem;
+  height: 32px;
+  background: var(--c-accent);
+  color: #000;
+  border: none;
+  gap: 4px;
+}
+
+@media (max-width: 480px) {
+  .install-btn-topbar {
+    padding: 0 6px;
+    gap: 2px;
+  }
 }
 
 /* ---- Pill tags ------------------------------------------- */

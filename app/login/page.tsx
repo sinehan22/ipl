@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Image from 'next/image'
+import { InstallButton } from '../components/InstallButton'
 
 export default function LoginPage() {
   const router = useRouter()
@@ -130,6 +131,10 @@ export default function LoginPage() {
         <p style={{ textAlign: 'center', marginTop: '1.5rem', fontSize: '.72rem', color: 'rgba(255,255,255,.25)' }}>
           IPL T20 Poll · Contact: Sinehan Sekar
         </p>
+
+        <div style={{ marginTop: '1.5rem', display: 'flex', justifyContent: 'center' }}>
+          <InstallButton style={{ background: 'rgba(255,255,255,.1)', border: '1px solid rgba(255,255,255,.2)', color: '#fff', fontSize: '.8rem' }} />
+        </div>
       </div>
     </div>
   )
