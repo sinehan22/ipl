@@ -20,7 +20,8 @@ export default async function LandingPage() {
               <Image src="/IPL-Logo.png" alt="Logo" width={40} height={40} />
               <span>IPL T20 Poll</span>
             </div>
-            <div className="landing-actions">
+
+            <div className="landing-actions desktop-only">
               <Link href="/login" className="landing-btn landing-btn--outline">Log In</Link>
             </div>
           </div>
@@ -36,7 +37,7 @@ export default async function LandingPage() {
               The Ultimate <span className="text-gradient">IPL Prediction</span> Experience
             </h1>
             <p className="hero__description">
-              Join thousands of cricket fans. Predict match winners, track your performance, 
+              Join thousands of cricket fans. Predict match winners, track your performance,
               and climb the leaderboard in our high-stakes 2026 IPL Poll.
             </p>
             <div className="hero__actions">
@@ -54,32 +55,32 @@ export default async function LandingPage() {
               </div>
             </div>
           </div>
-          
+
           <div className="hero__image">
-             <div className="glass-card hero__preview">
-                <div className="match-preview">
-                  <div className="match-preview__teams">
-                    <div className="team">
-                      <Image src="/CSK.avif" alt="CSK" width={60} height={60} />
-                      <span>CSK</span>
-                    </div>
-                    <div className="vs">VS</div>
-                    <div className="team">
-                      <Image src="/RCB.avif" alt="RCB" width={60} height={60} />
-                      <span>RCB</span>
-                    </div>
+            <div className="glass-card hero__preview">
+              <div className="match-preview">
+                <div className="match-preview__teams">
+                  <div className="team">
+                    <Image src="/CSK.avif" alt="CSK" width={60} height={60} />
+                    <span>CSK</span>
                   </div>
-                  <div className="match-preview__poll">
-                    <div className="poll-bar-container">
-                      <div className="poll-bar fill-csk" style={{ width: '65%' }}></div>
-                    </div>
-                    <div className="poll-labels">
-                      <span>65% predicted CSK</span>
-                      <span>35% predicted RCB</span>
-                    </div>
+                  <div className="vs">VS</div>
+                  <div className="team">
+                    <Image src="/RCB.avif" alt="RCB" width={60} height={60} />
+                    <span>RCB</span>
                   </div>
                 </div>
-             </div>
+                <div className="match-preview__poll">
+                  <div className="poll-bar-container">
+                    <div className="poll-bar fill-csk" style={{ width: '65%' }}></div>
+                  </div>
+                  <div className="poll-labels">
+                    <span>65% predicted CSK</span>
+                    <span>35% predicted RCB</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -100,7 +101,7 @@ export default async function LandingPage() {
               <h3 className="feature-title">Real-time Polls</h3>
               <p className="feature-text">Cast your votes until the very last second before the first ball. Instant results after every match.</p>
             </div>
-            
+
             <div className="feature-card">
               <div className="feature-icon icon-2">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10" /><path d="M12 8v4l3 3" /></svg>
@@ -128,10 +129,10 @@ export default async function LandingPage() {
               <h2 className="promo-title">Take the Game Everywhere</h2>
               <p className="promo-desc">Install our Progressive Web App for instant access directly from your home screen. No App Store needed.</p>
               <div className="promo-actions">
-                 <div className="app-badges">
-                    <span className="badge-pwa">PWA Enabled</span>
-                    <span className="badge-fast">Fast & Lite</span>
-                 </div>
+                <div className="app-badges">
+                  <span className="badge-pwa">PWA Enabled</span>
+                  <span className="badge-fast">Fast & Lite</span>
+                </div>
               </div>
             </div>
           </div>
@@ -142,16 +143,16 @@ export default async function LandingPage() {
       <footer className="landing-footer">
         <div className="landing-container">
           <div className="footer-content">
-             <div className="footer-brand">
-                <Image src="/IPL-Logo.png" alt="Logo" width={32} height={32} />
-                <span>IPL Poll 2026</span>
-             </div>
-             <p className="copyright">© 2026 IPL T20 Bidding Platform. All rights reserved.</p>
-             <div className="footer-links">
-                <Link href="/login">Support</Link>
-                <Link href="/login">Privacy</Link>
-                <Link href="/login">Admin Login</Link>
-             </div>
+            <div className="footer-brand">
+              <Image src="/IPL-Logo.png" alt="Logo" width={32} height={32} />
+              <span>IPL Poll 2026</span>
+            </div>
+            <p className="copyright">© 2026 IPL T20 Bidding Platform. All rights reserved.</p>
+            <div className="footer-links">
+              <Link href="/login">Support</Link>
+              <Link href="/login">Privacy</Link>
+              <Link href="/login">Admin Login</Link>
+            </div>
           </div>
         </div>
       </footer>

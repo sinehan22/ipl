@@ -30,7 +30,7 @@ export function PWAInstallPrompt() {
         </div>
         <div className="pwa-banner__text">
           <div className="pwa-banner__title">IPL T20 Poll App</div>
-          <div className="pwa-banner__sub">Install for real-time score updates</div>
+          <div className="pwa-banner__sub">Install for real-time poll updates</div>
         </div>
         <div className="pwa-banner__actions">
           <button className="pwa-banner__btn-close" onClick={handleDismiss}>
